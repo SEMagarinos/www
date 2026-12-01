@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sebastian E. Magarinos</title>
+  <meta name="description" content="Sebastian E. Magarinos — contacto por LinkedIn, email y WhatsApp.">
+  <link rel="canonical" href="https://www.smagarinos.com.ar/">
+  <meta property="og:title" content="Sebastian E. Magarinos">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.smagarinos.com.ar/">
+  <meta property="og:image" content="https://www.smagarinos.com.ar/assets/foto.png">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; background: #fff; }
+    body {
+      min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center;
+      padding: clamp(40px, 9vh, 80px) 16px 40px;
+      font-family: "Open Sans", Roboto, sans-serif;
+    }
+    main { width: 100%; max-width: 946px; display: flex; flex-direction: column; align-items: center; }
+
+    /* Título con efecto máquina de escribir */
+    .title { display: flex; justify-content: center; width: 100%; min-height: 92px; align-items: center; }
+    h1 {
+      font-family: monospace;
+      font-size: clamp(1.8rem, 6vw, 3rem);
+      color: #005f99;
+      border-right: 3px solid #005f99;
+      white-space: nowrap; overflow: hidden; width: 0;
+      animation: typing 4s steps(22, end) forwards, blink .7s step-end infinite;
+      margin: 0; padding-right: .1em;
+    }
+    @keyframes typing { from { width: 0 } to { width: 22.2ch } }
+    @keyframes blink { 50% { border-color: transparent } }
+
+    /* Foto + frase */
+    .intro {
+      width: 100%;
+      display: grid; grid-template-columns: 2fr 3fr;
+      align-items: center; gap: 40px;
+      margin-top: 100px;
+    }
+    .intro img { justify-self: center; width: 230px; max-width: 100%; height: auto; }
+    .quote-box {
+      position: relative;
+      padding: clamp(20px, 4vw, 40px) clamp(16px, 4vw, 30px);
+      border: 2px solid #ddd; border-radius: 12px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: clamp(.95rem, 1.6vw, 1.05rem);
+      text-align: center;
+      color: #333; background: #fff;
+      box-shadow: 0 4px 12px rgba(0,0,0,.08);
+      overflow: hidden;
+    }
+    .quote-box::before {
+      content: "\f10d";
+      font-family: "Font Awesome 6 Free"; font-weight: 900; font-style: normal;
+      position: absolute; top: 10px; left: 14px;
+      font-size: clamp(28px, 6vw, 48px);
+      color: rgba(0,0,0,.1);
+      pointer-events: none;
+    }
+    .quote-box span { position: relative; z-index: 1; }
+
+    /* Íconos de contacto */
+    .icons { display: flex; justify-content: center; flex-wrap: wrap; gap: clamp(20px, 6vw, 40px); margin-top: 150px; }
+    .icons a {
+      text-decoration: none; color: #444;
+      font-size: clamp(36px, 8vw, 64px);
+      transition: color .25s, transform .2s;
+    }
+    .icons a:focus-visible { outline: 2px solid #005f99; outline-offset: 4px; }
+    .linkedin:hover { color: #0A66C2; transform: scale(1.12); }
+    .contact:hover, .whatsapp:hover { color: #25D366; transform: scale(1.12); }
+
+    @media (max-width: 640px) {
+      .intro { grid-template-columns: 1fr; margin-top: 40px; }
+      .icons { margin-top: 60px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      h1 { animation: none; width: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="title"><h1>Sebastian E. Magarinos</h1></div>
+
+    <section class="intro">
+      <img src="assets/foto.png" width="437" height="365" alt="Foto de Sebastian E. Magarinos">
+      <div class="quote-box" id="quoteBox"><span>“Cualquier tecnología suficientemente avanzada es indistinguible de la magia.” – Arthur C. Clarke</span></div>
+    </section>
+
+    <nav class="icons" aria-label="Contacto">
+      <a href="https://www.linkedin.com/in/smagarinos" target="_blank" rel="noopener" class="linkedin" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+      <a href="mailto:SMagarinos@outlook.com" class="contact" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+      <a href="https://wa.me/5491137660105" target="_blank" rel="noopener" class="whatsapp" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+    </nav>
+  </main>
+
+  <script>
+    const quotes = [
+      "“La mejor forma de predecir el futuro es inventarlo.” – Alan Kay",
+      "“La tecnología es mejor cuando conecta a las personas.” – Matt Mullenweg",
+      "“El futuro pertenece a quienes ven las posibilidades antes de que se hagan evidentes.” – John Sculley",
+      "“Cualquier tecnología suficientemente avanzada es indistinguible de la magia.” – Arthur C. Clarke"
+    ];
+    document.querySelector("#quoteBox span").textContent = quotes[Math.floor(Math.random() * quotes.length)];
+  </script>
+</body>
+</html>
