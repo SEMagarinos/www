@@ -5,112 +5,231 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Sebastian E. Magarinos</title>
   <meta name="description" content="Sebastian E. Magarinos — contacto por LinkedIn, email y WhatsApp.">
+  <meta name="theme-color" content="#071e30">
   <link rel="canonical" href="https://www.smagarinos.com.ar/">
   <meta property="og:title" content="Sebastian E. Magarinos">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.smagarinos.com.ar/">
   <meta property="og:image" content="https://www.smagarinos.com.ar/assets/foto.png">
   <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@1,8..60,400&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <style>
+    :root {
+      --ink: #071e30;        /* fondo, azul tinta */
+      --ink-2: #0c2f4a;      /* halo / superficies */
+      --brand: #005f99;      /* azul original del sitio */
+      --sky: #6cc2f0;        /* cursor, foco */
+      --copper: #e3a46f;     /* eco del hexágono de la foto */
+      --text: #e9f1f7;
+      --muted: #9fb7c9;
+      --line: rgba(233, 241, 247, .14);
+    }
     *, *::before, *::after { box-sizing: border-box; }
-    html, body { margin: 0; background: #fff; }
+    html { background: var(--ink); }
     body {
-      min-height: 100vh;
-      display: flex; flex-direction: column; align-items: center;
-      padding: clamp(40px, 9vh, 80px) 16px 40px;
-      font-family: "Open Sans", Roboto, sans-serif;
-    }
-    main { width: 100%; max-width: 946px; display: flex; flex-direction: column; align-items: center; }
-
-    /* Título con efecto máquina de escribir */
-    .title { display: flex; justify-content: center; width: 100%; min-height: 92px; align-items: center; }
-    h1 {
-      font-family: monospace;
-      font-size: clamp(1.8rem, 6vw, 3rem);
-      color: #005f99;
-      border-right: 3px solid #005f99;
-      white-space: nowrap; overflow: hidden; width: 0;
-      animation: typing 4s steps(22, end) forwards, blink .7s step-end infinite;
-      margin: 0; padding-right: .1em;
-    }
-    @keyframes typing { from { width: 0 } to { width: 22.2ch } }
-    @keyframes blink { 50% { border-color: transparent } }
-
-    /* Foto + frase */
-    .intro {
-      width: 100%;
-      display: grid; grid-template-columns: 2fr 3fr;
-      align-items: center; gap: 40px;
-      margin-top: 100px;
-    }
-    .intro img { justify-self: center; width: 230px; max-width: 100%; height: auto; }
-    .quote-box {
+      margin: 0;
+      min-height: 100vh; min-height: 100svh;
+      display: flex; flex-direction: column;
+      color: var(--text);
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      background-color: var(--ink);
+      background-image:
+        radial-gradient(60rem 40rem at 30% 45%, rgba(0, 95, 153, .45), transparent 70%),
+        radial-gradient(50rem 30rem at 85% 110%, rgba(227, 164, 111, .10), transparent 70%),
+        linear-gradient(180deg, #082338 0%, var(--ink) 100%);
       position: relative;
-      padding: clamp(20px, 4vw, 40px) clamp(16px, 4vw, 30px);
-      border: 2px solid #ddd; border-radius: 12px;
-      font-family: Georgia, "Times New Roman", serif;
-      font-style: italic;
-      font-size: clamp(.95rem, 1.6vw, 1.05rem);
-      text-align: center;
-      color: #333; background: #fff;
-      box-shadow: 0 4px 12px rgba(0,0,0,.08);
-      overflow: hidden;
+      overflow-x: hidden;
     }
-    .quote-box::before {
-      content: "\f10d";
-      font-family: "Font Awesome 6 Free"; font-weight: 900; font-style: normal;
-      position: absolute; top: 10px; left: 14px;
-      font-size: clamp(28px, 6vw, 48px);
-      color: rgba(0,0,0,.1);
+    /* Trama de hexágonos, se desvanece hacia los bordes */
+    body::before {
+      content: "";
+      position: fixed; inset: 0;
       pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cpath d='M28 0L56 16.17V48.5L28 64.67L0 48.5V16.17Z M28 64.67V97 M0 97V80.83 M56 97V80.83' fill='none' stroke='%23e9f1f7' stroke-opacity='.07' stroke-width='1'/%3E%3C/svg%3E");
+      background-size: 56px 97px;
+      -webkit-mask-image: radial-gradient(ellipse 70% 65% at 40% 45%, #000 20%, transparent 80%);
+              mask-image: radial-gradient(ellipse 70% 65% at 40% 45%, #000 20%, transparent 80%);
     }
-    .quote-box span { position: relative; z-index: 1; }
 
-    /* Íconos de contacto */
-    .icons { display: flex; justify-content: center; flex-wrap: wrap; gap: clamp(20px, 6vw, 40px); margin-top: 150px; }
-    .icons a {
-      text-decoration: none; color: #444;
-      font-size: clamp(36px, 8vw, 64px);
-      transition: color .25s, transform .2s;
+    main {
+      position: relative; z-index: 1;
+      flex: 1;
+      width: 100%; max-width: 1040px;
+      margin: 0 auto;
+      padding: clamp(48px, 10vh, 112px) 16px 40px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      grid-template-areas:
+        "photo name"
+        "photo quote"
+        "photo contact";
+      column-gap: clamp(40px, 6vw, 80px);
+      row-gap: 28px;
+      align-content: center;
+      align-items: center;
     }
-    .icons a:focus-visible { outline: 2px solid #005f99; outline-offset: 4px; }
-    .linkedin:hover { color: #0A66C2; transform: scale(1.12); }
-    .contact:hover, .whatsapp:hover { color: #25D366; transform: scale(1.12); }
 
-    @media (max-width: 640px) {
-      .intro { grid-template-columns: 1fr; margin-top: 40px; }
-      .icons { margin-top: 60px; }
+    /* Foto */
+    .photo {
+      grid-area: photo;
+      position: relative;
+      width: clamp(220px, 26vw, 300px);
     }
+    .photo::before {
+      content: "";
+      position: absolute; inset: -18%;
+      background: radial-gradient(circle, rgba(108, 194, 240, .22), transparent 65%);
+      z-index: -1;
+    }
+    .photo img { display: block; width: 100%; height: auto; }
+
+    /* Nombre con efecto máquina de escribir */
+    h1 {
+      grid-area: name;
+      margin: 0;
+      font-weight: 600;
+      font-size: clamp(1.45rem, 5.6vw, 3.1rem);
+      line-height: 1.1;
+      letter-spacing: -.01em;
+      color: var(--text);
+      justify-self: start;
+      white-space: nowrap; overflow: hidden;
+      width: 0;
+      border-right: .12em solid var(--sky);
+      padding-right: .08em;
+      animation: typing 2.6s steps(22, end) .3s forwards, blink .75s step-end infinite;
+    }
+    @keyframes typing { to { width: 22.3ch; } }
+    @keyframes blink { 50% { border-color: transparent; } }
+
+    /* Frase */
+    blockquote {
+      grid-area: quote;
+      margin: 0;
+      max-width: 46ch;
+      padding-left: 20px;
+      border-left: 2px solid var(--copper);
+    }
+    blockquote p {
+      margin: 0 0 10px;
+      font-family: "Source Serif 4", Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.1rem, 2vw, 1.35rem);
+      line-height: 1.5;
+      color: var(--text);
+    }
+    blockquote cite {
+      font-style: normal;
+      font-size: .85rem;
+      color: var(--muted);
+    }
+
+    /* Contacto */
+    .contact {
+      grid-area: contact;
+      display: flex; flex-wrap: wrap; gap: 12px;
+      margin-top: 8px;
+    }
+    .contact a {
+      display: inline-flex; align-items: center; gap: 10px;
+      min-height: 48px;
+      padding: 10px 18px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(12, 47, 74, .55);
+      -webkit-backdrop-filter: blur(6px);
+              backdrop-filter: blur(6px);
+      color: var(--text);
+      text-decoration: none;
+      font-size: .95rem; font-weight: 500;
+      transition: border-color .2s, background-color .2s, color .2s;
+    }
+    .contact i { font-size: 1.25rem; }
+    .contact a:hover { border-color: currentColor; }
+    .contact .linkedin:hover { color: #5aa9f0; }
+    .contact .email:hover { color: var(--sky); }
+    .contact .whatsapp:hover { color: #3ee07c; }
+    a:focus-visible { outline: 2px solid var(--sky); outline-offset: 3px; }
+
+    footer {
+      position: relative; z-index: 1;
+      padding: 20px 16px 28px;
+      text-align: center;
+      font-size: .8rem;
+      color: var(--muted);
+    }
+
+    /* Celular y tablet angosta */
+    @media (max-width: 760px) {
+      main {
+        grid-template-columns: 1fr;
+        grid-template-areas: "photo" "name" "quote" "contact";
+        justify-items: center;
+        text-align: center;
+        row-gap: 24px;
+        padding-top: 40px;
+      }
+      .photo { width: min(220px, 60vw); }
+      h1 { justify-self: center; }
+      blockquote {
+        border-left: 0; padding-left: 0;
+      }
+      blockquote::before {
+        content: ""; display: block;
+        width: 48px; height: 2px; margin: 0 auto 18px;
+        background: var(--copper);
+      }
+      .contact { justify-content: center; }
+      body::before {
+        -webkit-mask-image: radial-gradient(ellipse 90% 50% at 50% 30%, #000 20%, transparent 80%);
+                mask-image: radial-gradient(ellipse 90% 50% at 50% 30%, #000 20%, transparent 80%);
+      }
+    }
+    @media (max-width: 380px) {
+      .contact a { padding: 10px 14px; font-size: .9rem; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      h1 { animation: none; width: auto; }
+      h1 { animation: none; width: auto; border-right-color: transparent; }
     }
   </style>
 </head>
 <body>
   <main>
-    <div class="title"><h1>Sebastian E. Magarinos</h1></div>
-
-    <section class="intro">
+    <div class="photo">
       <img src="assets/foto.png" width="437" height="365" alt="Foto de Sebastian E. Magarinos">
-      <div class="quote-box" id="quoteBox"><span>“Cualquier tecnología suficientemente avanzada es indistinguible de la magia.” – Arthur C. Clarke</span></div>
-    </section>
+    </div>
 
-    <nav class="icons" aria-label="Contacto">
-      <a href="https://www.linkedin.com/in/smagarinos" target="_blank" rel="noopener" class="linkedin" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-      <a href="mailto:SMagarinos@outlook.com" class="contact" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
-      <a href="https://wa.me/5491137660105" target="_blank" rel="noopener" class="whatsapp" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+    <h1>Sebastian E. Magarinos</h1>
+
+    <blockquote id="quote">
+      <p>“Cualquier tecnología suficientemente avanzada es indistinguible de la magia.”</p>
+      <cite>Arthur C. Clarke</cite>
+    </blockquote>
+
+    <nav class="contact" aria-label="Contacto">
+      <a href="https://www.linkedin.com/in/smagarinos" target="_blank" rel="noopener" class="linkedin"><i class="fa-brands fa-linkedin" aria-hidden="true"></i>LinkedIn</a>
+      <a href="mailto:SMagarinos@outlook.com" class="email"><i class="fa-solid fa-envelope" aria-hidden="true"></i>Email</a>
+      <a href="https://wa.me/5491137660105" target="_blank" rel="noopener" class="whatsapp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>WhatsApp</a>
     </nav>
   </main>
 
+  <footer>© <span id="year">2026</span> Sebastian E. Magarinos</footer>
+
   <script>
     const quotes = [
-      "“La mejor forma de predecir el futuro es inventarlo.” – Alan Kay",
-      "“La tecnología es mejor cuando conecta a las personas.” – Matt Mullenweg",
-      "“El futuro pertenece a quienes ven las posibilidades antes de que se hagan evidentes.” – John Sculley",
-      "“Cualquier tecnología suficientemente avanzada es indistinguible de la magia.” – Arthur C. Clarke"
+      ["La mejor forma de predecir el futuro es inventarlo.", "Alan Kay"],
+      ["La tecnología es mejor cuando conecta a las personas.", "Matt Mullenweg"],
+      ["El futuro pertenece a quienes ven las posibilidades antes de que se hagan evidentes.", "John Sculley"],
+      ["Cualquier tecnología suficientemente avanzada es indistinguible de la magia.", "Arthur C. Clarke"]
     ];
-    document.querySelector("#quoteBox span").textContent = quotes[Math.floor(Math.random() * quotes.length)];
+    const [text, author] = quotes[Math.floor(Math.random() * quotes.length)];
+    document.querySelector("#quote p").textContent = "“" + text + "”";
+    document.querySelector("#quote cite").textContent = author;
+    document.getElementById("year").textContent = new Date().getFullYear();
   </script>
 </body>
 </html>
