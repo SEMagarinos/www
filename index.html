@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Sebastian E. Magarinos</title>
-  <meta name="description" content="Sebastian E. Magarinos — contacto por LinkedIn, email y WhatsApp.">
+  <meta name="description" content="Sebastian E. Magarinos, Arquitecto de Soluciones Técnicas en Interbanking. Contacto por LinkedIn, email y WhatsApp.">
   <meta name="theme-color" content="#071e30">
   <link rel="canonical" href="https://www.smagarinos.com.ar/">
   <meta property="og:title" content="Sebastian E. Magarinos">
@@ -64,6 +64,7 @@
       grid-template-columns: auto 1fr;
       grid-template-areas:
         "photo name"
+        "photo role"
         "photo quote"
         "photo contact";
       column-gap: clamp(40px, 6vw, 80px);
@@ -104,6 +105,15 @@
     }
     @keyframes typing { to { width: 22.3ch; } }
     @keyframes blink { 50% { border-color: transparent; } }
+
+    .role {
+      grid-area: role;
+      margin: -14px 0 8px;
+      font-size: clamp(.95rem, 1.6vw, 1.1rem);
+      font-weight: 400;
+      line-height: 1.45;
+      color: var(--muted);
+    }
 
     /* Frase */
     blockquote {
@@ -166,7 +176,7 @@
     @media (max-width: 760px) {
       main {
         grid-template-columns: 1fr;
-        grid-template-areas: "photo" "name" "quote" "contact";
+        grid-template-areas: "photo" "name" "role" "quote" "contact";
         justify-items: center;
         text-align: center;
         row-gap: 24px;
@@ -204,6 +214,7 @@
     </div>
 
     <h1>Sebastian E. Magarinos</h1>
+    <p class="role">Arquitecto de Soluciones Técnicas en Interbanking</p>
 
     <blockquote id="quote">
       <p>“Cualquier tecnología suficientemente avanzada es indistinguible de la magia.”</p>
